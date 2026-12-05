@@ -2,14 +2,6 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja-JP.md) · [한국어](README.ko-KR.md) · [Français](README.fr-FR.md) · [Español](README.es-ES.md) · [فارسی](README.fa-IR.md) · [Türkçe](README.tr-TR.md)
 
-> [!IMPORTANT]
-> ### Pic Smaller Desktop — フラッグシップエディション
-> **妥協なきネイティブパワー、ブラウザの限界を超えて。**
->
-> フラッグシップの Pic Smaller Desktop でワークフローを次の次元へ。一切の妥協を許さないプロフェッショナルのために構築された専用ネイティブアプリケーション——巨大なファイルやフォルダライブラリ全体を軽々と処理し、16 以上の画像フォーマットをサポート、卓越した処理性能を発揮します。背景除去、透かし除去、高精細アップスケーリングといった高度な AI ツール群で、体験を完成させてください。
->
-> [![Pic Smaller Desktop を探す](https://img.shields.io/badge/Explore_Pic_Smaller_Desktop-00876c?style=for-the-badge)](https://desktop.picsmaller.com/)
-
 Pic Smaller は完全にブラウザ上で動作するフリーでオープンソースのバッチ画像圧縮ツールです。
 画像は Web Workers、WebAssembly、Canvas、そしてブラウザのコーデックを使って
 ローカルで処理され、ファイルがアプリケーションサーバーにアップロードされることは決してありません。

@@ -2,14 +2,6 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja-JP.md) · [한국어](README.ko-KR.md) · [Français](README.fr-FR.md) · [Español](README.es-ES.md) · [فارسی](README.fa-IR.md) · [Türkçe](README.tr-TR.md)
 
-> [!IMPORTANT]
-> ### Pic Smaller Desktop — 旗舰版
-> **不妥协的原生性能，超越浏览器限制。**
->
-> 使用旗舰版 Pic Smaller Desktop 升级您的工作流。这是一款专为追求卓越的专业人士打造的原生桌面应用——轻松驾驭超大文件与海量文件夹，支持 16+ 图片格式，并带来更卓越的处理性能。搭配全套 AI 工具：背景移除、水印移除与高保真图像放大，让体验更加完整。
->
-> [![探索 Pic Smaller Desktop](https://img.shields.io/badge/Explore_Pic_Smaller_Desktop-00876c?style=for-the-badge)](https://desktop.picsmaller.com/)
-
 Pic Smaller 是一款免费、开源的批量图片压缩工具，完全运行在浏览器中。图片通过
 Web Workers、WebAssembly、Canvas 及浏览器编解码器在本地完成处理，文件绝不会
 上传到任何应用服务器。

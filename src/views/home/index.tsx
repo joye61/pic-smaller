@@ -1,15 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { observer } from "mobx-react-lite";
 import {
   ArrowRight,
   Check,
   Code2,
   Languages,
-  Menu,
-  Monitor,
   ShieldCheck,
   SlidersHorizontal,
-  X,
 } from "lucide-react";
 import style from "./index.module.scss";
 import { Logo } from "@/components/Logo";
@@ -43,15 +40,6 @@ const copy = {
     finalTitle: "准备好让下一批图片变轻了吗？",
     finalText: "免费使用，不限数量，无需创建账号。",
     footer: "开源的浏览器端批量图片处理工具。",
-    desktopNav: "桌面版",
-    desktopEyebrow: "{brand}桌面版 · WINDOWS / MACOS",
-    desktopTitle: "桌面版：更多格式，更强性能，更少限制",
-    desktopIntro: "网页版满足日常轻量处理；桌面版面向专业需求，支持更多格式、更大文件、更快速度，并提供 AI 去背景、去水印、高清放大等网页版无法实现的能力。",
-    desktopPoints: ["16+ 图片格式支持（网页版仅 6 种），含 RAW、HEIC、PSD", "无文件大小与数量限制（网页版受浏览器内存约束）", "AI 去背景 / 去水印 / 超分辨率（网页版无法实现）", "完全离线可用 + 整文件夹高速批处理"],
-    desktopDownload: "下载桌面版",
-    desktopTrial: "全部功能免费试用 7 天",
-    desktopCompareLabel: "网页版 VS 桌面版",
-    desktopStats: [["16+ vs 6", "支持格式"], ["无限制", "文件大小"], ["本机性能", "处理速度"]],
   },
   en: {
     nav: ["Compressor", "Features", "Privacy", "Open source"],
@@ -71,15 +59,6 @@ const copy = {
     finalTitle: "Ready to make your next batch lighter?",
     finalText: "Free to use, no batch limits, no account required.",
     footer: "Open-source batch image processing in your browser.",
-    desktopNav: "Desktop",
-    desktopEyebrow: "{brand} DESKTOP · WINDOWS / MACOS",
-    desktopTitle: "Desktop goes beyond the web — more formats, more power, fewer limits",
-    desktopIntro: "The web version handles everyday quick tasks. The desktop app is built for professionals: broader format support, larger files, faster processing, and AI-powered features like background removal, watermark cleanup, and upscaling — all impossible in a browser.",
-    desktopPoints: ["16+ formats including RAW, HEIC, PSD (web: only 6)", "No file size or count limits (web: constrained by browser memory)", "AI background removal / watermark cleanup / upscaling (web: unavailable)", "Full offline capability + high-speed folder batch processing"],
-    desktopDownload: "Download desktop app",
-    desktopTrial: "Try every feature free for 7 days",
-    desktopCompareLabel: "WEB VS DESKTOP",
-    desktopStats: [["16+ vs 6", "format support"], ["unlimited", "file size"], ["native", "performance"]],
   },
 };
 
@@ -100,7 +79,6 @@ const FeatureGlyph = ({ kind }: { kind: string }) => (
 
 const Home = observer(() => {
   useWorkerHandler();
-  const [menuOpen, setMenuOpen] = useState(false);
   // Landing copy assets exist for Simplified Chinese and English.
   // zh-TW falls back to English so users never see a Simplified-Chinese
   // landing page paired with a Traditional-Chinese workspace (UI-3).
@@ -126,23 +104,14 @@ const Home = observer(() => {
     return () => document.removeEventListener("paste", handlePaste);
   }, []);
 
-  // Desktop site supports zh-CN / zh-TW / en-US locales.
-  const desktopLangPrefix =
-    gstate.lang === "zh-CN" || gstate.lang === "zh-TW" ? gstate.lang : "en-US";
-  const desktopHomeUrl = `https://desktop.picsmaller.com/${desktopLangPrefix}/`;
-  const desktopDownloadUrl = `https://desktop.picsmaller.com/${desktopLangPrefix}/download`;
   const scrollToTool = () => document.getElementById("compressor")?.scrollIntoView({ behavior: "smooth" });
   return (
     <div className={style.page}>
       <header className={style.header}>
         <a href="#top" className={style.brand} aria-label={`${brandName} home`}><Logo title={brandName} /></a>
         <div className={style.headerTools}>
-          <nav className={menuOpen ? style.navOpen : ""} aria-label="Primary navigation">
-            <a className={style.desktopNav} href={desktopHomeUrl} target="_blank" rel="noreferrer"><span className={style.desktopIcon}><Monitor size={18} /></span><span>{text.desktopNav}</span><b>PRO</b></a>
-          </nav>
           <div className={style.headerActions}>
             <div className={style.language}><Languages size={16} /><Select compact value={gstate.lang} ariaLabel="Language" options={langList.map((lang) => ({ value: lang.key, label: lang.label }))} onChange={changeLang} /></div>
-            <button type="button" className={style.menuButton} aria-label="Toggle menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
           </div>
         </div>
       </header>
@@ -173,41 +142,6 @@ const Home = observer(() => {
           <div className={style.featureGrid}>{featureData.map(({ kind, zh, en }, index) => { const item = gstate.lang === "zh-CN" ? zh : en; return <article key={item[0]}><span>0{index + 1}</span><FeatureGlyph kind={kind} /><h3>{item[0]}</h3><p>{item[1]}</p></article>; })}</div>
         </section>
 
-        <section className={style.desktopSection} id="desktop">
-          <div className={style.desktopInner}>
-            <div className={style.desktopCopy}>
-              <span>{text.desktopEyebrow.replace("{brand}", brandName)}</span>
-              <h2>{text.desktopTitle}</h2>
-              <p>{text.desktopIntro}</p>
-              <ul>{text.desktopPoints.map((point) => <li key={point}><i />{point}</li>)}</ul>
-              <div className={style.desktopActions}>
-                <a className="button buttonAccent buttonLarge" href={desktopDownloadUrl} target="_blank" rel="noreferrer">{text.desktopDownload}<ArrowRight size={18} /></a>
-                <small>{text.desktopTrial}</small>
-              </div>
-            </div>
-            <div className={style.desktopProduct}>
-              <div className={style.desktopWindow}>
-                <div><i /><i /><i /><strong>{brandName} Desktop</strong><b>LOCAL AI</b></div>
-                <img
-                  src="https://desktop.picsmaller.com/product-workspace.png"
-                  alt={`${brandName} desktop image processing workspace`}
-                  loading="lazy"
-                  decoding="async"
-                  width={640}
-                  height={400}
-                  onError={(event) => {
-                    (event.currentTarget as HTMLImageElement).style.display = "none";
-                  }}
-                />
-              </div>
-              <div className={style.desktopCompare}>
-                <span>{text.desktopCompareLabel}</span>
-                <dl>{text.desktopStats.map(([value, label]) => <div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}</dl>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className={style.how}>
           <div className={style.sectionHeading}><span>WORKFLOW</span><h2>{text.howTitle}</h2></div>
           <ol>
@@ -223,7 +157,7 @@ const Home = observer(() => {
         <section className={style.finalCta}><h2>{text.finalTitle}</h2><p>{text.finalText}</p><button type="button" className="button buttonAccent buttonLarge" onClick={scrollToTool}>{text.start}<ArrowRight size={18} /></button></section>
       </main>
 
-      <footer className={style.footer}><Logo title={brandName} /><p>{text.footer}</p><div><a href="#compressor">{text.nav[0]}</a><a href={desktopDownloadUrl} target="_blank" rel="noreferrer">{text.desktopNav}</a><a href="https://github.com/joye61/pic-smaller" target="_blank" rel="noreferrer">GitHub</a><span>MIT License</span></div></footer>
+      <footer className={style.footer}><Logo title={brandName} /><p>{text.footer}</p><div><a href="#compressor">{text.nav[0]}</a><a href="https://github.com/joye61/pic-smaller" target="_blank" rel="noreferrer">GitHub</a><span>MIT License</span></div></footer>
       {homeState.compareId !== null && <Compare />}
     </div>
   );

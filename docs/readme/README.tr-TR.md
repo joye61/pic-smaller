@@ -2,14 +2,6 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja-JP.md) · [한국어](README.ko-KR.md) · [Français](README.fr-FR.md) · [Español](README.es-ES.md) · [فارسی](README.fa-IR.md) · [Türkçe](README.tr-TR.md)
 
-> [!IMPORTANT]
-> ### Pic Smaller Desktop — Amiral Gemisi Sürüm
-> **Ödünsüz yerel güç, tarayıcının ötesinde.**
->
-> Pic Smaller Desktop amiral gemisi sürümüyle iş akışınızı yükseltin. Yetinmeyi reddeden profesyoneller için inşa edilmiş özel bir yerel uygulama — devasa dosyaları ve tüm klasör kütüphanelerini zahmetsizce işler, 16'dan fazla görüntü formatını destekler ve üstün işleme performansı sunar. Arka plan kaldırma, filigran kaldırma ve yüksek kaliteli görüntü büyütme gibi gelişmiş yapay zeka araçlarıyla deneyimi tamamlayın.
->
-> [![Pic Smaller Desktop'u Keşfedin](https://img.shields.io/badge/Explore_Pic_Smaller_Desktop-00876c?style=for-the-badge)](https://desktop.picsmaller.com/)
-
 Pic Smaller, tamamen tarayıcıda çalışan ücretsiz ve açık kaynaklı bir toplu görüntü
 sıkıştırıcıdır. Görüntüler Web Workers, WebAssembly, Canvas ve tarayıcı kodekleriyle
 yerel olarak işlenir. Dosyalar hiçbir zaman bir uygulama sunucusuna yüklenmez.
